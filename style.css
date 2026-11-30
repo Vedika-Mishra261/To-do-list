@@ -1,0 +1,307 @@
+:root {
+  --bg-deep: #070b16;
+  --surface: rgba(255, 255, 255, 0.07);
+  --surface-strong: rgba(255, 255, 255, 0.12);
+  --border: rgba(255, 255, 255, 0.14);
+  --text: #f8fafc;
+  --muted: #a9b4cf;
+  --accent: #818cf8;
+  --accent-2: #f472b6;
+  --danger: #fb7185;
+  --radius: 22px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1000px 600px at 12% 8%, rgba(99, 102, 241, 0.35), transparent 60%),
+    radial-gradient(900px 600px at 88% 92%, rgba(236, 72, 153, 0.28), transparent 60%),
+    radial-gradient(700px 500px at 70% 10%, rgba(34, 211, 238, 0.18), transparent 60%),
+    linear-gradient(160deg, #0b1124 0%, var(--bg-deep) 60%, #0d0a1a 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at center, #000 30%, transparent 85%);
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+}
+
+.card {
+  position: relative;
+  padding: 36px 32px 32px;
+  background: linear-gradient(145deg, var(--surface-strong), var(--surface));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+  opacity: 0.9;
+}
+
+h1 {
+  font-size: 2.15rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-align: center;
+  background: linear-gradient(100deg, #ffffff 10%, #c7d2fe 55%, #f9a8d4 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  margin: 8px 0 28px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.task-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+#task-input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 16px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: rgba(8, 12, 28, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+#task-input::placeholder {
+  color: #7c87a6;
+}
+
+#task-input:hover {
+  border-color: rgba(129, 140, 248, 0.5);
+}
+
+#task-input:focus {
+  background: rgba(8, 12, 28, 0.8);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.2);
+}
+
+button {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  border-radius: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(129, 140, 248, 0.7);
+  outline-offset: 3px;
+}
+
+.add-button {
+  padding: 13px 22px;
+  color: #fff;
+  white-space: nowrap;
+  background: linear-gradient(120deg, #6366f1, #8b5cf6 55%, #d946ef);
+  box-shadow: 0 10px 24px rgba(99, 102, 241, 0.4);
+}
+
+.add-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 14px 30px rgba(139, 92, 246, 0.5);
+}
+
+.add-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.empty-message {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+  background: rgba(8, 12, 28, 0.35);
+  border: 1.5px dashed rgba(165, 180, 252, 0.28);
+  border-radius: 14px;
+}
+
+.empty-message.hidden {
+  display: none;
+}
+
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 14px 13px 20px;
+  background: linear-gradient(100deg, rgba(129, 140, 248, 0.14), rgba(244, 114, 182, 0.07));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  word-break: break-word;
+  animation: rise-in 0.35s ease both;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14%;
+  bottom: 14%;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+}
+
+.task-item:hover {
+  transform: translateX(4px);
+  border-color: rgba(129, 140, 248, 0.4);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.task-text {
+  flex: 1;
+  line-height: 1.5;
+  color: #eef2ff;
+}
+
+.delete-button {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  color: #ffe4e6;
+  background: linear-gradient(120deg, #e11d48, #f43f5e);
+  box-shadow: 0 6px 16px rgba(225, 29, 72, 0.3);
+}
+
+.delete-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+  box-shadow: 0 10px 22px rgba(244, 63, 94, 0.45);
+}
+
+.delete-button:active {
+  transform: scale(0.95);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .card {
+    padding: 28px 18px 22px;
+    border-radius: 18px;
+  }
+
+  h1 {
+    font-size: 1.7rem;
+  }
+
+  .task-form {
+    flex-direction: column;
+  }
+
+  .add-button {
+    width: 100%;
+  }
+
+  .task-item {
+    flex-wrap: wrap;
+  }
+
+  .delete-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
